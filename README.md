@@ -6,6 +6,68 @@ The codebase is modular: CoppeliaSim (ZMQ Remote API) integration, depth process
 
 ---
 
+## Results at a glance
+
+Published at **IEEE CACS 2025**: *Real-Time Deep Learning Obstacle Avoidance for Unmanned Aerial Vehicles* ([DOI 10.1109/CACS67552.2025.11288216](https://doi.org/10.1109/CACS67552.2025.11288216)).
+
+| | |
+|---|---|
+| Input | Depth images only (no RGB, no GPS, no map) |
+| Output | One of 9 actions: forward, backward, up, down, left, right, rotate left, rotate right, stop |
+| Model | Depthwise-separable CNN encoder, GRU and temporal attention, about 130K parameters (696 KB) |
+| Speed | 17.7 ms per prediction |
+| Accuracy | 92.2 % precision, 92.2 % recall, F1 91.8 % (validation) |
+| Hardware | Jetson Xavier NX with an Intel RealSense D435 depth camera |
+
+```mermaid
+flowchart LR
+    A["Depth camera<br/>(sim or RealSense D435)"] --> B["Depth frames<br/>256×256, sequence"]
+    B --> C["CNN encoder<br/>depthwise-separable"]
+    C --> D["GRU + temporal attention"]
+    D --> E["1 of 9 actions"]
+    E --> F["UAV moves"]
+    F -.-> A
+```
+
+### Simulation (CoppeliaSim)
+
+Training data came from flying a virtual quadcopter through randomly generated forests with static trees and moving obstacles: 10,178 labelled depth frames.
+
+![CoppeliaSim environment with trees and the UAV](docs/images/simulation.png)
+
+### How the training data was collected
+
+A person flew the drone in the simulation with the keyboard. At each step the code saved the depth frame together with the key that was held, so every frame has a label. The depth frame is also split into 5 regions (up, left, front, right, down) and their average depth is checked against `DEPTH_THRESHOLD` (`depth_processor.py`).
+
+![Data collection: fly in CoppeliaSim, steer with the keyboard, read the depth frame, save one record per frame](docs/images/data_collection.png)
+
+### What the model sees
+
+The depth camera image is turned into a grayscale 256×256 frame before it goes into the model.
+
+![Colorized depth image and the grayscale 256x256 input](docs/images/depth_input.png)
+
+### Predictions on real depth frames
+
+Frames from the real Intel RealSense D435, with the action the model chose.
+
+![Depth frames with the predicted actions forward, backward, left and rotate right](docs/images/predictions.png)
+
+### Training
+
+![Loss and accuracy curves over 60 epochs](docs/images/training_curves.png)
+
+<p>
+  <img src="docs/images/confusion_matrix.png" alt="Confusion matrix of the 9 actions" width="430">
+  <img src="docs/images/drone.jpg" alt="The UAV: Readytosky S500 frame, Jetson Xavier NX, RealSense D435" width="360">
+</p>
+
+*Left: confusion matrix of the 9 actions. Right: the UAV (Readytosky S500 frame, Pixhawk 6C, Jetson Xavier NX, RealSense D435).*
+
+Simulation, drone and prediction images are from the paper above (© 2025 IEEE), by Yu-Chen Liu, Duc Huy Vu, Quang Hieu Tran and Min-Fan Ricky Lee.
+
+---
+
 ## 1) Requirements
 
 ### Software
