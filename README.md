@@ -216,10 +216,23 @@ This script also reads `1.pkl` by default; change it similarly.
 
 ---
 
+## Citation
+
+If you use this code, please cite the paper:
+
+```bibtex
+@inproceedings{liu2025uav,
+  title     = {Real-Time Deep Learning Obstacle Avoidance for Unmanned Aerial Vehicles},
+  author    = {Liu, Yu-Chen and Vu, Duc Huy and Tran, Quang Hieu and Lee, Min-Fan Ricky},
+  booktitle = {2025 International Automatic Control Conference (CACS)},
+  year      = {2025},
+  publisher = {IEEE},
+  doi       = {10.1109/CACS67552.2025.11288216}
+}
+```
+
 ## License
 
-This project is **private and proprietary**, created by **Hieu Tran Quang and Duc Huy Vu** as part of an academic course.
+The code is released under the [MIT License](LICENSE), © 2025 Quang Hieu Tran and Duc Huy Vu.
 
-All rights reserved. Use, distribution, or modification without written permission is strictly prohibited. Authorized instructors/examiners may view this code for grading purposes.
-
-See `LICENSE` for details.
+The figures taken from the paper (simulation, drone and prediction images) are © 2025 IEEE and are not covered by the MIT License.
