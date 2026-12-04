@@ -8,7 +8,7 @@ The codebase is modular: CoppeliaSim (ZMQ Remote API) integration, depth process
 
 ## Results at a glance
 
-Published at **IEEE CACS 2025**: *Real-Time Deep Learning Obstacle Avoidance for Unmanned Aerial Vehicles* ([DOI 10.1109/CACS67552.2025.11288216](https://doi.org/10.1109/CACS67552.2025.11288216)).
+Published at **IEEE CACS 2025** (Hsinchu, Taiwan): *Real-Time Deep Learning Obstacle Avoidance for Unmanned Aerial Vehicles* ([DOI 10.1109/CACS67552.2025.11288216](https://doi.org/10.1109/CACS67552.2025.11288216)).
 
 | What | Detail |
 |---|---|
@@ -225,7 +225,9 @@ If you use this code, please cite the paper:
   title     = {Real-Time Deep Learning Obstacle Avoidance for Unmanned Aerial Vehicles},
   author    = {Liu, Yu-Chen and Vu, Duc Huy and Tran, Quang Hieu and Lee, Min-Fan Ricky},
   booktitle = {2025 International Automatic Control Conference (CACS)},
+  address   = {Hsinchu, Taiwan},
   year      = {2025},
+  pages     = {1--6},
   publisher = {IEEE},
   doi       = {10.1109/CACS67552.2025.11288216}
 }
