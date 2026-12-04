@@ -10,7 +10,7 @@ The codebase is modular: CoppeliaSim (ZMQ Remote API) integration, depth process
 
 Published at **IEEE CACS 2025**: *Real-Time Deep Learning Obstacle Avoidance for Unmanned Aerial Vehicles* ([DOI 10.1109/CACS67552.2025.11288216](https://doi.org/10.1109/CACS67552.2025.11288216)).
 
-| | |
+| What | Detail |
 |---|---|
 | Input | Depth images only (no RGB, no GPS, no map) |
 | Output | One of 9 actions: forward, backward, up, down, left, right, rotate left, rotate right, stop |
@@ -21,12 +21,8 @@ Published at **IEEE CACS 2025**: *Real-Time Deep Learning Obstacle Avoidance for
 
 ```mermaid
 flowchart LR
-    A["Depth camera<br/>(sim or RealSense D435)"] --> B["Depth frames<br/>256×256, sequence"]
-    B --> C["CNN encoder<br/>depthwise-separable"]
-    C --> D["GRU + temporal attention"]
-    D --> E["1 of 9 actions"]
-    E --> F["UAV moves"]
-    F -.-> A
+    A["Depth camera"] --> B["CNN encoder"] --> C["GRU + attention"] --> D["1 of 9 actions"]
+    D -.->|UAV moves| A
 ```
 
 ### Simulation (CoppeliaSim)
