@@ -20,7 +20,7 @@ Published at **IEEE CACS 2025** (Hsinchu, Taiwan): *Real-Time Deep Learning Obst
 | Hardware | Jetson Xavier NX with an Intel RealSense D435 depth camera |
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Depth camera"] --> B["CNN encoder"] --> C["GRU + attention"] --> D["1 of 9 actions"]
     D -.->|UAV moves| A
 ```
